@@ -1,0 +1,59 @@
+{
+  "entities": {
+    "Record": {
+      "title": "Accounting Record",
+      "description": "A single entry for accounts payable or receivable.",
+      "type": "object",
+      "properties": {
+        "clientName": {
+          "type": "string"
+        },
+        "detail": {
+          "type": "string"
+        },
+        "notes": {
+          "type": "string",
+          "description": "Additional context or notes for the transaction."
+        },
+        "category": {
+          "type": "string",
+          "description": "Category of the transaction (e.g., Groceries, Rent, Loan)."
+        },
+        "amount": {
+          "type": "number"
+        },
+        "payment": {
+          "type": "number",
+          "description": "Summary total paid."
+        },
+        "type": {
+          "type": "string",
+          "enum": ["CXC", "CXP"]
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "reminderAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "userId": {
+          "type": "string"
+        }
+      }
+    },
+    "PaymentRecord": {
+      "title": "Individual Payment",
+      "description": "A specific payment made towards a record.",
+      "type": "object",
+      "properties": {
+        "amount": { "type": "number" },
+        "method": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "userId": { "type": "string" }
+      },
+      "required": ["amount", "method", "createdAt", "userId"]
+    }
+  }
+}

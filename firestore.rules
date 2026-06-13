@@ -1,0 +1,80 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Default Deny
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    // Helper functions
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isOwner(userId) {
+      return isSignedIn() && request.auth.uid == userId;
+    }
+
+    function isValidId(id) {
+      return id is string && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    function incoming() {
+      return request.resource.data;
+    }
+
+    function existing() {
+      return resource.data;
+    }
+
+    function isValidRecord(data) {
+      return data.keys().hasAll(['clientName', 'detail', 'amount', 'payment', 'type', 'createdAt', 'userId'])
+        && data.keys().size() >= 7 && data.keys().size() <= 10
+        && data.clientName is string && data.clientName.size() <= 200
+        && data.detail is string && data.detail.size() <= 1000
+        && (!data.keys().hasAny(['notes']) || (data.notes is string && data.notes.size() <= 5000))
+        && (!data.keys().hasAny(['category']) || (data.category is string && data.category.size() <= 100))
+        && data.amount is number && data.amount >= 0
+        && data.payment is number && data.payment >= 0
+        && data.type in ['CXC', 'CXP']
+        && data.createdAt is timestamp
+        && data.userId == request.auth.uid
+        && (!data.keys().hasAny(['reminderAt']) || data.reminderAt is timestamp || data.reminderAt == null);
+    }
+
+    function isValidPayment(data) {
+      return data.keys().hasAll(['amount', 'method', 'createdAt', 'userId'])
+        && data.keys().size() == 4
+        && data.amount is number && data.amount > 0
+        && data.method is string && data.method.size() <= 100
+        && data.createdAt is timestamp
+        && data.userId == request.auth.uid;
+    }
+
+    match /records/{recordId} {
+      allow create: if isSignedIn() 
+        && isValidId(recordId) 
+        && isValidRecord(incoming())
+        && incoming().createdAt == request.time;
+
+      allow read: if isOwner(existing().userId);
+
+      allow update: if isOwner(existing().userId)
+        && isValidRecord(incoming())
+        && incoming().diff(existing()).affectedKeys().hasOnly(['detail', 'amount', 'payment'])
+        && incoming().userId == existing().userId
+        && incoming().createdAt == existing().createdAt;
+
+      allow delete: if isOwner(existing().userId);
+
+      match /payments/{paymentId} {
+        allow read: if isOwner(get(/databases/$(database)/documents/records/$(recordId)).data.userId);
+        allow create: if isOwner(get(/databases/$(database)/documents/records/$(recordId)).data.userId)
+          && isValidId(paymentId)
+          && isValidPayment(incoming())
+          && incoming().createdAt == request.time;
+        allow delete: if isOwner(get(/databases/$(database)/documents/records/$(recordId)).data.userId);
+      }
+    }
+  }
+}

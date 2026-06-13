@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">Que Pena Veci</string>
+    <string name="title_activity_main">Que Pena Veci</string>
+    <string name="package_name">com.quepenaveci.app</string>
+    <string name="custom_url_scheme">com.quepenaveci.app</string>
+</resources>

@@ -1,0 +1,8 @@
+{
+	"appId": "com.quepenaveci.app",
+	"appName": "Que Pena Veci",
+	"webDir": "dist",
+	"server": {
+		"androidScheme": "https"
+	}
+}

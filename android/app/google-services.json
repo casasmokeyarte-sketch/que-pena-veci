@@ -1,0 +1,49 @@
+{
+  "_INSTRUCCIONES": [
+    "ESTE ARCHIVO ES UN PLACEHOLDER. Reemplázalo con el google-services.json real de Firebase.",
+    "",
+    "Pasos para obtenerlo:",
+    "1. Ve a https://console.firebase.google.com/project/gen-lang-client-0836397632/overview",
+    "2. Haz clic en 'Agregar app' -> Android",
+    "3. Nombre del paquete Android: com.quepenaveci.app",
+    "4. Apodo de la app: Que Pena Veci",
+    "5. Certificado SHA-1: necesario para Google Sign-In. Obtenlo con:",
+    "   keytool -list -v -keystore ~/.android/debug.keystore -alias androiddebugkey -storepass android -keypass android",
+    "   Para producción, usa el SHA-1 del keystore de release.",
+    "6. Descarga el google-services.json y cópialo aquí: android/app/google-services.json",
+    "",
+    "Sin este archivo, el login con Google NO funcionará en Android."
+  ],
+  "project_info": {
+    "project_number": "77450405440",
+    "project_id": "gen-lang-client-0836397632",
+    "storage_bucket": "gen-lang-client-0836397632.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "REEMPLAZAR_CON_ID_REAL_DE_FIREBASE",
+        "android_client_info": {
+          "package_name": "com.quepenaveci.app"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "REEMPLAZAR_CON_CLIENT_ID_REAL",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyDdePhQpUw220XBTafUqZ7FYc_5G_Vo28A"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
